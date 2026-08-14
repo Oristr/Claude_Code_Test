@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swish · AI Investor Factory</title>
+  <meta name="description" content="Portfolio analysis console. Fourteen specialist agents, one per sub-task, run over every investment.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233987e5'/><text y='72' x='50' text-anchor='middle' font-size='58' font-family='system-ui' font-weight='700' fill='white'>S</text></svg>">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="brand" id="nav-portfolio" style="background:none;border:0;cursor:pointer;padding:0">
+        <span class="brand-mark">S</span>
+        <span style="text-align:left">
+          <small>Swish</small>
+          <b>AI Investor Factory</b>
+        </span>
+      </button>
+
+      <div class="topbar-spacer"></div>
+
+      <!-- One filter row, above everything it scopes. -->
+      <div class="filters">
+        <div class="field field--input"><input id="f-q" type="search" placeholder="Search companies…" aria-label="Search companies"></div>
+        <div class="field"><select id="f-sector" aria-label="Filter by sector"></select></div>
+        <div class="field"><select id="f-stage" aria-label="Filter by stage"></select></div>
+        <div class="field">
+          <select id="f-sort" aria-label="Sort by">
+            <option value="value">Sort: current mark</option>
+            <option value="moic">Sort: MOIC</option>
+            <option value="arr">Sort: ARR</option>
+            <option value="runway">Sort: runway</option>
+            <option value="conviction">Sort: conviction</option>
+            <option value="name">Sort: name</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn--primary" id="run-all">Run factory across portfolio</button>
+      <button class="btn btn--icon" id="theme-toggle" aria-label="Toggle light and dark theme">☀</button>
+    </header>
+
+    <div class="body">
+      <nav class="rail" aria-label="Portfolio companies">
+        <div class="rail-head">
+          <h2>Portfolio</h2>
+          <span class="rail-count" id="rail-count"></span>
+        </div>
+        <div id="rail-list"></div>
+      </nav>
+
+      <main class="main" id="main"></main>
+    </div>
+  </div>
+
+  <!-- Order matters: format -> derive -> data -> charts -> agents -> app -->
+  <script src="assets/js/format.js"></script>
+  <script src="assets/js/derive.js"></script>
+  <script src="data/portfolio.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/agents.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
